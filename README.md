@@ -4,6 +4,10 @@
 
 Current version: **2.10.15**
 
+https://github.com/user-attachments/assets/ef45a2a0-43e3-4e49-a658-48f4484b264f
+
+*40 seconds: a new project, controls dragged onto a form, one line of code, F5.*
+
 ---
 
 ## Features
