@@ -3209,6 +3209,9 @@ class MainWindow(AssistantMixin, NavigationMixin, QMainWindow):
         QMessageBox.about(self, "About PyStudio",
                           f"<b>PyStudio {__version__}</b><br>"
                           "A Visual Studio-style Python IDE for Linux.<br><br>"
+                          "Copyright (C) 2026 Rob Szarka. Free software under the "
+                          "<a href='https://www.gnu.org/licenses/gpl-3.0.html'>GNU GPL v3.0</a>; "
+                          "apps you build with PyStudio are yours to license however you like.<br><br>"
                           f"Interpreter: {self.python}")
 
     # ------------------------------------------------------- v1.5: layouts, help

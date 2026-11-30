@@ -1,2 +1,2 @@
 """PyStudio package."""
-__version__ = "2.10.14"
+__version__ = "2.10.15"

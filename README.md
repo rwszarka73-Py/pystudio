@@ -2,7 +2,7 @@
 
 **A Visual Studio-style Python IDE for Ubuntu**, built with PySide6. It gives you a form designer, code editor, debugger, databases, Git and publishing in one window, so you can build Python desktop apps the way you'd build WinForms apps in Visual Studio.
 
-Current version: **2.10.14**
+Current version: **2.10.15**
 
 ---
 
@@ -154,4 +154,8 @@ The complete guide is **README.pdf** in the download, and also **Help > PyStudio
 
 ## License
 
-Personal project by Rob Szarka. All rights reserved.
+PyStudio is free software, released under the **GNU General Public License v3.0** (see [LICENSE](LICENSE)). You can use it, share it and change it. If you share a changed version of PyStudio, it must also be under the GPL-3.0, with its source code.
+
+**The apps you build with PyStudio are yours.** As an additional permission under section 7 of the GPL-3.0, the code PyStudio puts into your projects (such as `pystudio_runtime.py`, the code generated from your forms, and project templates) may be used, changed and distributed under any terms you choose, including in closed-source and commercial apps.
+
+Copyright (C) 2026 Rob Szarka.
