@@ -216,13 +216,14 @@ class Publisher(QObject):
                 "--paths", root,
                 *[x for ref in _solution_refs(self.p) for x in ("--paths", ref)],
                 "--add-data", f"{self.p.file}{sep}."]
-        for folder in ("images", "resources", "data", "assets", "queries", "reports"):
-            if os.path.isdir(os.path.join(root, folder)):
-                args += ["--add-data", f"{os.path.join(root, folder)}{sep}{folder}"]
+        from .winpublish import data_folders, external_data, package_data
+        folders = data_folders(root)
+        for folder in folders:
+            args += ["--add-data", f"{os.path.join(root, folder)}{sep}{folder}"]
         for sql in sorted(glob.glob(os.path.join(root, "*.sql"))):
             args += ["--add-data", f"{sql}{sep}."]
         icon = self._icon_path()
-        if icon and not os.path.relpath(icon, root).split(os.sep)[0] in ("images", "resources", "data", "assets"):
+        if icon and os.path.relpath(icon, root).split(os.sep)[0] not in folders:
             args += ["--add-data", f"{icon}{sep}."]
         # Leave out big Qt modules the project never imports (saves tens of MB)
         used = self._project_source()
@@ -236,10 +237,9 @@ class Publisher(QObject):
                 args += ["--exclude-module", f"PySide6.{mod}"]
         if self.single_file:
             args.append("--onefile")
-        if self.p.external:             # files the code loads itself (uic.loadUi...) go along
-            from .winpublish import external_data
-            for f, dest in external_data(self.p):
-                args += ["--add-data", f"{f}{sep}{dest}"]
+        # files the code loads itself (uic.loadUi, data next to a module...) go along, as on Windows
+        for f, dest in (external_data(self.p) if self.p.external else package_data(self.p)):
+            args += ["--add-data", f"{f}{sep}{dest}"]
         args.append(os.path.join(root, self.p["startup"] or "main.py"))
         self._run(args, self._built)
 

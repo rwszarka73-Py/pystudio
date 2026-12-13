@@ -2,7 +2,7 @@
 
 **A Visual Studio-style Python IDE for Ubuntu**, built with PySide6. It gives you a form designer, code editor, debugger, databases, Git and publishing in one window, so you can build Python desktop apps the way you'd build WinForms apps in Visual Studio.
 
-Current version: **2.10.15**
+Current version: **2.10.16**
 
 https://github.com/user-attachments/assets/ef45a2a0-43e3-4e49-a658-48f4484b264f
 

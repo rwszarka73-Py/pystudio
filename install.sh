@@ -102,6 +102,12 @@ fi
 echo "Installing/updating PySide6, Jedi, pyflakes, Ruff and mypy (first time takes a minute)..."
 "$VENV/bin/python" -m pip install --upgrade pip -q
 "$VENV/bin/python" -m pip install --upgrade PySide6 jedi pyflakes black keyring pyte ruff mypy -q
+# An interrupted or mixed-version PySide6 upgrade can delete PySide6/__init__.py: Python then imports an empty
+# "namespace" PySide6 and pyside6-uic fails (Path(None)). Check it, and reinstall PySide6 whole if it's broken.
+if ! "$VENV/bin/python" -c "import PySide6, PySide6.QtCore; assert PySide6.__file__" 2>/dev/null; then
+    echo "PySide6 is damaged - reinstalling it..."
+    "$VENV/bin/python" -m pip install --force-reinstall --no-cache-dir -q PySide6 PySide6_Essentials PySide6_Addons shiboken6
+fi
 
 # --- Launcher command --------------------------------------------------------------
 mkdir -p "$(dirname "$LAUNCHER")"

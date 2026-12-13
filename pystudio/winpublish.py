@@ -110,6 +110,20 @@ def external_data(project):
     return out
 
 
+def data_folders(root):
+    """Top-level folders the program reads at run time and that hold no code: the usual names (images, assets...)
+    and any other folder of data files (library/, engine/, templates/...), so all of them go in the built program."""
+    out = []
+    for top in sorted(os.listdir(root)):
+        full = os.path.join(root, top)
+        if (not os.path.isdir(full) or top in DATA_SKIP_DIRS or top.startswith(".")
+                or os.path.exists(os.path.join(full, "pyvenv.cfg"))):
+            continue
+        if top in DATA_FOLDERS or not any(f.endswith(".py") for _d, _s, files in os.walk(full) for f in files):
+            out.append(top)
+    return out
+
+
 def package_data(project):
     """[(file, destination folder)] for a PyStudio project: the non-code files inside its Python package folders
     (any top-level folder with .py files in it), placed the same way, so code that opens a file next to itself
@@ -199,9 +213,8 @@ def pyinstaller_args(project, single_file, sep, path=lambda p: p, out=None, ico=
         args += ["--paths", path(ref)]
     if os.path.exists(project.file) and not project.external:     # PyStudio projects read it (setup_app)
         args += ["--add-data", f"{path(project.file)}{sep}."]
-    for folder in DATA_FOLDERS:
-        if os.path.isdir(os.path.join(root, folder)):
-            args += ["--add-data", f"{path(os.path.join(root, folder))}{sep}{folder}"]
+    for folder in data_folders(root):
+        args += ["--add-data", f"{path(os.path.join(root, folder))}{sep}{folder}"]
     for f in sorted(glob.glob(os.path.join(root, "*.sql"))):
         args += ["--add-data", f"{path(f)}{sep}."]
     # files the code loads itself (QUiLoader / uic.loadUi, fonts, icons, data) go along
